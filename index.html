@@ -484,8 +484,8 @@ body:has(dialog[open]){overflow:hidden}
 <button aria-label="Mute music" id="track-mute" type="button">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"></path><path class="waves" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path><path class="cross" d="m16 9 6 6m0-6-6 6"></path></svg>
 </button>
-<input aria-label="Music volume" id="track-volume" max="100" min="0" type="range" value="20"/>
-<output for="track-volume" id="track-level">20%</output>
+<input aria-label="Music volume" id="track-volume" max="100" min="0" type="range" value="12"/>
+<output for="track-volume" id="track-level">12%</output>
 </div>
 </div>
 <p hidden="" id="track-message" role="status"></p>
@@ -900,7 +900,7 @@ currentCover.src='https://i.ytimg.com/vi/'+new URL(demo.href).pathname.slice(1)+
 /* YouTube soundtrack */
 const BG_VIDEO_ID='yP7f9Of3E_I';
 const playButton=$('#track-toggle'),muteButton=$('#track-mute'),level=$('#track-volume'),seek=$('#track-position'),message=$('#track-message');
-let player,ready=false,playing=false,wanted=true,previousLevel=35;
+let player,ready=false,playing=false,wanted=true,previousLevel=12;
 const clock=s=>Math.floor(s/60)+':'+count(Math.floor(s%60));
 function audioMessage(t){message.textContent=t;message.hidden=!t;}
 function showPlayback(){playButton.classList.toggle('playing',playing);playButton.setAttribute('aria-label',playing?'Pause music':'Play music');sound.classList.toggle('is-playing',playing&&Number(level.value)>0);}
@@ -916,7 +916,7 @@ sound.onclick=()=>{const show=jukebox.hidden;closeMenus();if(!show)return;jukebo
 $('#stop-pop').onclick=()=>{closeMenus();sound.focus()};
 all('#video a,#jukebox a,#watch').forEach(link=>{link.addEventListener('click',pauseTrack);link.addEventListener('auxclick',e=>{if(e.button===1)pauseTrack()});});
 document.addEventListener('click',e=>{if(wanted&&!playing&&e.isTrusted&&!e.target.closest('#jukebox,a[target],a[href="#video"]'))startTrack();},true);
-setLevel(35);showPosition();const ytScript=document.createElement('script');ytScript.src='https://www.youtube.com/iframe_api';ytScript.onerror=()=>audioMessage('YouTube connection unavailable.');document.head.appendChild(ytScript);
+setLevel(12);showPosition();const ytScript=document.createElement('script');ytScript.src='https://www.youtube.com/iframe_api';ytScript.onerror=()=>audioMessage('YouTube connection unavailable.');document.head.appendChild(ytScript);
 
 /* Heart cursor and a short-lived glitter trail. */
 if(matchMedia('(pointer:fine)').matches&&!reduced.matches){
